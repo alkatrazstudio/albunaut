@@ -181,7 +181,7 @@ class ListenBrainz {
     if(artistIds.isEmpty)
       return {};
     var respArtists = await get<List<dynamic>>(
-        '/1/metadata/artist',
+        '/1/metadata/artist/',
         uriParams: {'artist_mbids': artistIds.join(','), 'inc': 'release_group'}
     );
     var result = <String, List<ListenBrainzReleaseGroup>>{};
@@ -212,7 +212,7 @@ class ListenBrainz {
     if(recordingIds.isEmpty)
       return {};
     var respRecordings = await get<Map<String, dynamic>>(
-      '/1/metadata/recording',
+      '/1/metadata/recording/',
       uriParams: {'recording_mbids': recordingIds.join(','), 'inc': 'release'}
     );
     var groupsMap = <String, String>{};
