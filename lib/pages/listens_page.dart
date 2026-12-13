@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import 'package:flutter/material.dart';
-
 import 'package:drift/drift.dart' hide Column;
+import 'package:material_ui/material_ui.dart';
 
 import '../db/database.dart';
 import '../widgets/listens_list.dart';

@@ -2,9 +2,8 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
-
 import 'package:drift/drift.dart' hide Column;
+import 'package:material_ui/material_ui.dart';
 
 import '../db/database.dart';
 import '../pages/artist_page.dart';

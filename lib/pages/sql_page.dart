@@ -2,12 +2,12 @@
 
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:drift/drift.dart' hide Column;
 import 'package:file_picker/file_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pad5/pad5.dart';
 
 import '../db/database.dart';
@@ -46,12 +46,10 @@ class _SqlPageState extends State<SqlPage> {
       await appDb.run('BEGIN IMMEDIATE');
       var file = await AppDatabase.file();
       var bytes = await file.readAsBytes();
-      await FilePicker.platform.saveFile(
+      await FilePicker.saveFile(
         dialogTitle: 'Save the database',
         fileName: name,
-        type: FileType.custom,
-        allowedExtensions: ['sqlite'],
-        bytes: bytes
+        bytes: bytes,
       );
     } finally {
       await appDb.run('ROLLBACK');
@@ -59,10 +57,8 @@ class _SqlPageState extends State<SqlPage> {
   }
 
   Future<void> import() async {
-    var result = await FilePicker.platform.pickFiles(type: FileType.custom, allowedExtensions: ['sqlite']);
-    if(result == null)
-      return;
-    var filePath = result.files.firstOrNull?.path;
+    var result = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['sqlite']);
+    var filePath = result.firstOrNull?.path;
     if(filePath == null)
       throw Exception('Cannot get the file path');
     if(!filePath.endsWith('.sqlite'))

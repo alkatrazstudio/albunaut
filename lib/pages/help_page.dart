@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import 'package:flutter/material.dart';
-
 import 'package:help_page/help_page.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _manualHtml = '''
 <p>Albunaut shows various statistics about the data in your ListenBrainz account.</p>
@@ -64,6 +63,7 @@ void showHelpPage(BuildContext context) {
         HelpPagePackage.flutter('drift', HelpPageLicense.mit),
         HelpPagePackage.flutter('flutter_riverpod', HelpPageLicense.mit),
         HelpPagePackage.flutter('intl', HelpPageLicense.bsd3),
+        HelpPagePackage.flutter('material_ui', HelpPageLicense.bsd3),
         HelpPagePackage.flutter('path', HelpPageLicense.bsd3),
         HelpPagePackage.flutter('path_provider', HelpPageLicense.bsd3),
         HelpPagePackage.flutter('sqlite3', HelpPageLicense.mit),
