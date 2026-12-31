@@ -1,6 +1,11 @@
 # Albunaut
 
 
+## v1.0.1 (Jan 1, 2027)
+
+- Fixed: downloading updates fails
+
+
 ## v1.0.0 (Jan 1, 2026)
 
 - Only internal changes
